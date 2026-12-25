@@ -6,6 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Arsip pribadi grup CAHAYA AFFILIATE: tools, video ilmu Ayah Jaya, video member, dan tautan — rapi dalam satu layar.">
 <title>Arsip Cahaya Affiliate</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#16265c">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arsip Cahaya">
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -199,6 +207,13 @@ details .isi-acc p{margin:0 0 9px}
 .modal iframe{width:min(430px,100%);height:100%;max-height:760px;border:0;border-radius:18px;background:#000}
 .modal .buka-luar{margin:0 auto 20px;background:var(--orange);color:#fff;font-weight:800;padding:13px 22px;border-radius:14px}
 
+.install{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;margin-top:16px}
+.install img{width:44px;height:44px;border-radius:12px;flex:none}
+.install .isi{flex:1;min-width:0}
+.install b{color:var(--navy);font-size:15px}
+.install small{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:2px}
+.install .pasang{background:var(--orange);color:#fff;font-weight:800;border-radius:12px;padding:11px 16px;flex:none}
+.install .tutup-install{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--muted);display:grid;place-items:center;font-size:16px;line-height:1}
 footer{margin-top:30px;padding:20px 0 6px;color:var(--muted);font-size:13px;line-height:1.6;text-align:center}
 
 @media(min-width:640px){
@@ -224,7 +239,6 @@ footer{margin-top:30px;padding:20px 0 6px;color:var(--muted);font-size:13px;line
     <div class="head">
       <div class="logo">C</div>
       <div class="brand"><b>ARSIP <span>CAHAYA</span></b><small>Grup CAHAYA AFFILIATE · arsip pribadi</small></div>
-      <span class="pill">20 Jun–25 Des 2026</span>
     </div>
     <nav class="topnav" id="topnav"></nav>
   </div>
@@ -399,6 +413,7 @@ function halamanBeranda(){
       <button type="submit">Cari</button>
     </form>
   </section>
+  <div id="installSlot"></div>
   <nav class="menu-grid" aria-label="Menu utama">
     ${MENU.map(m=>`<a class="menu" href="#${m.id}"><span class="ikon ${m.warna}">${IKON[m.ikon]}</span><b>${m.nama}</b><small>${m.jumlah}</small></a>`).join('')}
   </nav>
@@ -423,7 +438,49 @@ function halamanBeranda(){
   </div>
   <div class="kartu peringatan"><b>Arsip pribadi.</b> Aturan grup melarang membagikan materi grup ke luar tanpa izin Ayah Jaya. Jadi arsip ini jangan dibagikan keluar grup ya. Angka hasil (views, komisi, followers) adalah klaim member, belum terverifikasi.</div>`;
 }
+/* ---------- Install aplikasi (PWA) ---------- */
+let promptInstall=null;
+window.addEventListener('beforeinstallprompt',ev=>{
+  ev.preventDefault();
+  promptInstall=ev;
+  gambarInstall();
+});
+window.addEventListener('appinstalled',()=>{
+  promptInstall=null;
+  gambarInstall();
+});
+const sudahTerpasang=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+const perangkatIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function gambarInstall(){
+  const slot=document.getElementById('installSlot');
+  if(!slot) return;
+  if(sudahTerpasang()||localStorage.getItem('cahaya-install-tutup')==='1'){ slot.innerHTML=''; return; }
+  if(promptInstall){
+    slot.innerHTML=`<div class="install">
+      <img src="/icons/icon-192.png" alt="">
+      <span class="isi"><b>Pasang sebagai aplikasi</b><small>Biar gampang dibuka dari layar utama HP, tanpa cari link lagi.</small></span>
+      <button class="pasang" id="tombolInstall">Install Aplikasi</button>
+      <button class="tutup-install" id="tutupInstall" aria-label="Tutup petunjuk install">×</button>
+    </div>`;
+    document.getElementById('tombolInstall').addEventListener('click',async()=>{
+      const p=promptInstall; promptInstall=null;
+      if(p){ p.prompt(); await p.userChoice; }
+      gambarInstall();
+    });
+  } else if(perangkatIOS()){
+    slot.innerHTML=`<div class="install">
+      <img src="/icons/apple-touch-icon.png" alt="">
+      <span class="isi"><b>Pasang sebagai aplikasi</b><small>Ketuk tombol <b>Bagikan</b> di Safari, lalu pilih <b>Tambahkan ke Layar Utama</b>.</small></span>
+      <button class="tutup-install" id="tutupInstall" aria-label="Tutup petunjuk install">×</button>
+    </div>`;
+  } else { slot.innerHTML=''; return; }
+  document.getElementById('tutupInstall').addEventListener('click',()=>{
+    localStorage.setItem('cahaya-install-tutup','1');
+    gambarInstall();
+  });
+}
 function pasangBeranda(){
+  gambarInstall();
   document.getElementById('cariGlobal').addEventListener('submit',ev=>{
     ev.preventDefault();
     const q=document.getElementById('cariGlobalInput').value.trim();
@@ -647,7 +704,7 @@ function halamanData(){
         <li>Promosi berbayar tidak wajib, menurut pengalaman member.</li>
       </ul>`)
     +acc('Cara arsip ini dibuat',`<ul>
-        <li>Sumber: ekspor chat grup 20 Jun–25 Des 2026 (13.929 pesan, 166 pengirim).</li>
+        <li>Sumber: ekspor chat grup (13.929 pesan, 166 pengirim).</li>
         <li>Nomor HP disamarkan, tautan referral disisihkan, klaim diberi label.</li>
         <li>Foto dan media dari chat tidak ditampilkan; yang disimpan tautan dan videonya.</li>
         <li>Pesan yang sudah terhapus tidak terbaca di ekspor.</li>
@@ -705,6 +762,15 @@ function rute(){
 }
 window.addEventListener('hashchange',rute);
 rute();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('/sw.js')
+      .then(()=>{ document.documentElement.dataset.sw='aktif'; })
+      .catch(()=>{ document.documentElement.dataset.sw='gagal'; });
+  });
+}
 </script>
 </body>
 </html>

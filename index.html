@@ -376,19 +376,45 @@ function namaFile(judul){
 }
 async function unduhVideo(btn,d){
   if(d.p!=='TikTok'){ window.open(d.u,'_blank','noopener'); return; }
-  if(d.s!=='ok' || !/\/video\/\d+/.test(d.f)){ toast('Video sudah tidak tersedia di TikTok'); return; }
+  const m=String(d.f||'').match(/\/video\/(\d+)/);
+  if(d.s!=='ok' || !m){ toast('Video sudah tidak tersedia di TikTok'); return; }
+  const id=m[1];
+  // Jalur cepat: service worker meng-intercept /unduh/<id>.mp4 dan
+  // men-streaming file-nya, jadi unduhan browser mulai seketika
+  // lengkap dengan progres bawaan browser.
+  if('serviceWorker' in navigator && navigator.serviceWorker.controller){
+    // iframe tersembunyi, bukan anchor download: anchor membatalkan
+    // unduhan yang dilayani service worker di Chrome.
+    const f=document.createElement('iframe');
+    f.hidden=true;
+    f.src='/unduh/'+id+'.mp4?judul='+encodeURIComponent(namaFile(d.j).replace(/\.mp4$/,''));
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),120000);
+    toast('Unduhan dimulai — lihat progresnya di browser');
+    return;
+  }
+  // Fallback kunjungan pertama (SW belum mengontrol halaman):
+  // ambil file play (lebih kecil dari hdplay) dengan progres persen.
   const asli=btn.innerHTML;
   btn.disabled=true; btn.textContent='Menyiapkan…';
   try{
-    const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent(d.f));
+    const r=await fetch('https://www.tikwm.com/api/?url='+encodeURIComponent('https://www.tiktok.com/@/video/'+id));
     const j=await r.json();
-    const mp4=j && j.code===0 && j.data ? (j.data.hdplay||j.data.play) : '';
+    const mp4=j && j.code===0 && j.data ? (j.data.play||j.data.hdplay) : '';
     if(!mp4) throw new Error('tidak tersedia');
-    btn.textContent='Mengunduh…';
     try{
       const vr=await fetch(mp4);
-      if(!vr.ok) throw new Error('gagal ambil file');
-      const blob=await vr.blob();
+      if(!vr.ok || !vr.body) throw new Error('gagal ambil file');
+      const total=Number(vr.headers.get('content-length'))||0;
+      const reader=vr.body.getReader();
+      const potongan=[]; let diterima=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done) break;
+        potongan.push(value); diterima+=value.length;
+        btn.textContent= total ? 'Mengunduh '+Math.min(100,Math.round(diterima/total*100))+'%' : 'Mengunduh…';
+      }
+      const blob=new Blob(potongan,{type:'video/mp4'});
       const a=document.createElement('a');
       a.href=URL.createObjectURL(blob);
       a.download=namaFile(d.j);

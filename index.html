@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Arsip pribadi grup CAHAYA AFFILIATE: tools, video ilmu Ayah Jaya, video member, dan tautan — rapi dalam satu layar.">
+<meta name="description" content="Arsip pribadi grup CAHAYA AFFILIATE: tools, video ilmu almarhum Ayah Jaya, video member, dan tautan — rapi dalam satu layar.">
 <title>Arsip Cahaya Affiliate</title>
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#16265c">
@@ -248,7 +248,7 @@ footer{margin-top:30px;padding:20px 0 6px;color:var(--muted);font-size:13px;line
 
 <footer class="wrap">
   ARSIP CAHAYA · Info grup, rapi dalam satu layar.<br>
-  Arsip pribadi — jangan dibagikan keluar grup tanpa izin Ayah Jaya.
+  Arsip pribadi untuk grup — semoga ilmu almarhum Ayah Jaya menjadi amal jariyah. Al-Fatihah.
 </footer>
 
 <nav class="bottomnav"><div class="dalam" id="bottomnav"></div></nav>
@@ -407,7 +407,7 @@ function halamanBeranda(){
   <section class="hero">
     <div class="kicker">Grup WhatsApp · Cahaya Affiliate</div>
     <h1>Belajar affiliate, tanpa tenggelam di chat.</h1>
-    <p>Semua ilmu, tools, dan video dari grup sudah dirapikan di sini. Tinggal pilih menu di bawah.</p>
+    <p>Semua ilmu, tools, dan video dari grup sudah dirapikan di sini. Tinggal pilih menu di bawah.</p><div class="kartu sorotan" style="margin-top:14px"><span class="tile">🤲</span><div><b>Untuk almarhum Ayah Jaya</b><br><small style="color:#5b4a2f">Ilmu yang beliau bagikan kami jaga di sini, semoga menjadi amal jariyah yang terus mengalir. Al-Fatihah.</small></div></div>
     <form class="cari" id="cariGlobal">${IKON.cari}
       <input id="cariGlobalInput" type="search" placeholder="Cari tools, video, atau tautan…" autocomplete="off">
       <button type="submit">Cari</button>
@@ -436,7 +436,7 @@ function halamanBeranda(){
     <div class="stat"><b>${fmt(DATA.links.length)}</b><small>tautan</small></div>
     <div class="stat"><b>${fmt(DATA.videos.length)}</b><small>video</small></div>
   </div>
-  <div class="kartu peringatan"><b>Arsip pribadi.</b> Aturan grup melarang membagikan materi grup ke luar tanpa izin Ayah Jaya. Jadi arsip ini jangan dibagikan keluar grup ya. Angka hasil (views, komisi, followers) adalah klaim member, belum terverifikasi.</div>`;
+  <div class="kartu peringatan"><b>Arsip pribadi.</b> Arsip ini dibuat untuk mengenang dan meneruskan ilmu almarhum Ayah Jaya. Sesuai aturan grup, jangan dibagikan keluar grup ya. Angka hasil (views, komisi, followers) adalah klaim member, belum terverifikasi.</div>`;
 }
 /* ---------- Install aplikasi (PWA) ---------- */
 let promptInstall=null;
@@ -572,7 +572,7 @@ function pasangDaftarVideo({data,cariId,chipId,filterChip,urutDefault='lama'}){
 function halamanIlmu(){
   return daftarVideo({
     judul:'Video Ilmu Ayah Jaya',
-    sub:'135 video belajar yang dibagikan Ayah Jaya, urut dari yang paling awal supaya enak diikuti dari dasar. Ketuk cover untuk menonton.',
+    sub:'135 video belajar yang dibagikan almarhum Ayah Jaya, urut dari yang paling awal supaya enak diikuti dari dasar. Ketuk cover untuk menonton.',
     extra:`<div class="kartu sorotan"><span class="tile">@</span><div>
       <b>Akun tutorial resmi: @creator.ai868</b>
       <p>Ayah Jaya mengarahkan member belajar cara memakai fasilitas grup dari akun TikTok ini.</p></div></div>`,
@@ -688,15 +688,15 @@ function halamanData(){
   return kepala('Data penting','Aturan grup dan catatan yang perlu diingat. Ketuk untuk membuka.')
     +acc('Aturan grup',`<ul>
         <li>Dilarang membagikan materi grup ke luar.</li>
-        <li>Dilarang membagikan link luar tanpa izin Ayah Jaya.</li>
-        <li>Fasilitas grup dipakai seizin Ayah Jaya.</li>
+        <li>Dilarang membagikan link luar tanpa izin pengelola grup.</li>
+        <li>Fasilitas grup dipakai seizin pengelola grup.</li>
         <li>Melanggar aturan bisa dikeluarkan dari grup.</li>
         <li>Dilarang spill akun (pengingat 22 Jul 2026).</li>
       </ul>`,true)
     +acc('Yang perlu hati-hati',`<ul>
         <li>Angka views, komisi, dan followers adalah <b>klaim member, belum terverifikasi</b>.</li>
         <li>47 tautan referral/undangan/berisiko sengaja tidak diarsipkan.</li>
-        <li>Arsip ini pribadi — jangan dibagikan keluar grup tanpa izin Ayah Jaya.</li>
+        <li>Arsip ini pribadi untuk grup — jangan dibagikan keluar grup.</li>
       </ul>`)
     +acc('Solusi yang pernah dibagikan member',`<p>Dari pengalaman member di grup:</p><ul>
         <li>Video TikTok tampil tanpa gambar → resolusinya kebesaran, pakai 720p dari CapCut.</li>

@@ -1,7 +1,7 @@
 /* Service worker Arsip Cahaya Affiliate.
    App shell di-cache agar aplikasi bisa dibuka offline.
    Naikkan versi CACHE setiap index.html diperbarui. */
-const CACHE = 'cahaya-v1';
+const CACHE = 'cahaya-v2';
 const SHELL = [
   '/',
   '/index.html',
